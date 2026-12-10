@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan de gaine / مخطط البئر</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7f9;--card:#fff;--tx:#1b2330;--mut:#667085;--ac:#1f4e9c;--ln:#d5dae2;--car:#dbe6f7;--wall:#8892a4;--dr:#ffd8a8;--sv:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11151c;--card:#1a212c;--tx:#e8ecf2;--mut:#9aa6b8;--ac:#7fb0ff;--ln:#3a4558;--car:#25344d;--wall:#6b7890;--dr:#7a4d12;--sv:#0d1117}}
+:root[data-theme="dark"]{--bg:#11151c;--card:#1a212c;--tx:#e8ecf2;--mut:#9aa6b8;--ac:#7fb0ff;--ln:#3a4558;--car:#25344d;--wall:#6b7890;--dr:#7a4d12;--sv:#0d1117}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:12px;max-width:760px;margin-inline:auto}
+h1{font-size:19px;margin:6px 0 10px}
+details{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+summary{font-weight:600;color:var(--ac);font-size:15px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.w{grid-column:span 2}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:2px}
+input,select{width:100%;box-sizing:border-box;font-size:16px;padding:8px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx);direction:ltr;text-align:center}
+input:disabled{opacity:.5}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px;margin-bottom:10px}
+.z{display:flex;gap:6px;margin-bottom:8px;align-items:center;flex-wrap:wrap}
+.z button{padding:6px 14px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx);font-size:16px}
+.sv{overflow:auto;max-height:85vh;border:1px solid var(--ln);border-radius:8px;direction:ltr;--tx:#e8ecf2;--mut:#9aa6b8;--ln:#3a4558;--car:#25344d;--wall:#6b7890;--sv:#0d1117;--ac:#7fb0ff;--dr:#7a4d12;background:#0d1117}
+svg{display:block;height:auto;background:var(--sv)}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:3px 0;border-bottom:1px dashed var(--ln)}
+.row b{direction:ltr}.bad{color:#d9480f}
+small{color:var(--mut);font-size:12px}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+body{background:#fff;color:#000;max-width:none;padding:0;margin:0}
+body>*:not(.dwcard):not(#chk){display:none!important}
+.dwcard,#chk{display:block!important;border:none;background:#fff;padding:0;margin:0}
+.noprint{display:none!important}
+.plogo{display:block!important;text-align:center;margin-bottom:4mm}
+.sv{max-height:none;overflow:visible;border:none;--tx:#000;--mut:#333;--ln:#999;--car:#e8efff;--wall:#777;--sv:#fff;--ac:#1f4e9c;--dr:#ffd8a8;background:#fff}
+svg{width:100%!important;max-height:160mm}
+.row{font-size:10pt;color:#000}
+:root{--tx:#000;--mut:#333;--ln:#999;--car:#e8efff;--wall:#777;--sv:#fff;--ac:#1f4e9c}
+}
+</style>
+</head>
+<body>
+<h1 data-k="title"></h1>
+<div class="card"><label data-k="lang"></label>
+<select id="LG"><option value="ar">العربية</option><option value="fr">Français</option></select></div>
+
+<details open><summary data-k="s1"></summary><div class="g">
+<div><label data-k="SW"></label><input id="SW" type="number" value="1400"></div>
+<div><label data-k="SD"></label><input id="SD" type="number" value="1400"></div>
+<div><label data-k="WT"></label><input id="WT" type="number" value="200"></div>
+</div></details>
+
+<details open><summary data-k="s2"></summary><div class="g">
+<div><label data-k="CW"></label><input id="CW" type="number" value="1000"></div>
+<div><label data-k="CD"></label><input id="CD" type="number" value="900"></div>
+<div><label data-k="GM"></label><select id="GM"><option value="A" data-k="GMa"></option><option value="M" data-k="GMm"></option></select></div>
+<div><label data-k="GP"></label><input id="GP" type="number" value="60"></div>
+<div><label data-k="gL"></label><input id="gL" type="number" value="240"></div>
+<div><label data-k="LF"></label><input id="LF" type="number" value="0"></div>
+</div><small data-k="hintCab"></small></details>
+
+<details open><summary data-k="s3"></summary><div class="g">
+<div class="w"><label data-k="DT"></label><select id="DT"><option value="C" data-k="DTc"></option><option value="T" data-k="DTt"></option><option value="S" data-k="DTs"></option></select></div>
+<div class="w"><label data-k="DS"></label><select id="DS"><option value="L" data-k="DL"></option><option value="R" data-k="DR"></option></select></div>
+<div><label data-k="DW"></label><input id="DW" type="number" value="800"></div>
+<div><label data-k="LW"></label><input id="LW" type="number" value="800"></div>
+<div><label data-k="DO"></label><input id="DO" type="number" value="0"></div>
+<div><label data-k="DG"></label><input id="DG" type="number" value="30"></div>
+<div><label data-k="TE"></label><input id="TE" type="number" value="20"></div>
+<div><label data-k="FR"></label><input id="FR" type="number" value="100"></div>
+</div></details>
+
+<details open><summary data-k="s4"></summary><div class="g">
+<div><label data-k="DBG"></label><input id="DBG" type="number" value="1100"></div>
+<div class="w"><label data-k="RT"></label><select id="RT"></select></div>
+<div><label data-k="BW"></label><input id="BW" type="number" value="89"></div>
+<div><label data-k="RH"></label><input id="RH" type="number" value="62"></div>
+<div><label data-k="RTh"></label><input id="RTh" type="number" value="16"></div>
+<div><label data-k="BK"></label><input id="BK" type="number" value="150"></div>
+</div></details>
+
+<details open><summary data-k="s5"></summary><div class="g">
+<div class="w"><label data-k="CL"></label><select id="CL"><option value="B" data-k="CLb"></option><option value="O" data-k="CLo"></option><option value="S" data-k="CLs"></option></select></div>
+<div><label data-k="CSd"></label><select id="CSd"><option value="L" data-k="DL"></option><option value="R" data-k="DR"></option></select></div>
+<div><label data-k="CA"></label><select id="CA"><option value="A" data-k="CAa"></option><option value="M" data-k="CAm"></option></select></div>
+<div class="w"><label data-k="RV"></label><select id="RV"><option value="P" data-k="RVn"></option><option value="F" data-k="RVy"></option></select></div>
+<div><label data-k="P"></label><input id="P" type="number" value="560"></div>
+<div><label data-k="CG"></label><input id="CG" type="number" value="50"></div>
+<div><label data-k="CS"></label><input id="CS" type="number" value="1132"></div>
+<div><label data-k="CO"></label><input id="CO" type="number" value="0"></div>
+<div><label data-k="CWw"></label><input id="CWw" type="number" value="1000"></div>
+<div><label data-k="CWt"></label><input id="CWt" type="number" value="70"></div>
+<div><label data-k="SB"></label><input id="SB" type="number" value="120"></div>
+<div><label data-k="CB"></label><input id="CB" type="number" value="60"></div>
+<div class="w"><label data-k="RT2"></label><select id="RT2"></select></div>
+<div><label data-k="BW2"></label><input id="BW2" type="number" value="70"></div>
+<div><label data-k="RH2"></label><input id="RH2" type="number" value="65"></div>
+<div><label data-k="T2"></label><input id="T2" type="number" value="9"></div>
+</div><small data-k="hintCw"></small></details>
+
+<details open><summary>الريغيلاتور دو فيتاس (ثقبين)</summary><div class="g"><div><label>قطر الثقب (مم)</label><input id="gD" type="number" value="60"></div><div><label>جهة الريغيلاتور</label><select id="gSide"><option value="L">يسار</option><option value="R" selected>يمين</option></select></div><div><label>بعد أول ثقب عن لسان الكابينة (مم)</label><input id="gX" type="number" value="140"></div><div><label>بعد الثقبين عن الجدار الخلفي (مم)</label><input id="gY" type="number" value="300"></div><div><label>بعد بين الثقبين (من المركز للمركز، مم)</label><input id="gSp" type="number" value="320"></div></div><small>كيبانو فالتخطيط الثاني (Plan 2 / Trous) فقط.</small></details>
+<div class="card noprint"><label>اسم الشركة (يظهر فالمخطط وفالـ PDF)</label><input id="compName" type="text" value="" style="direction:rtl"></div>
+<div class="plogo"><img id="logo" alt="" style="max-height:60px"></div>
+<div class="card dwcard"><div class="z noprint"><button id="zm">−</button><button id="zp">+</button><button id="pl2">Plan 2 / Trous</button><button id="pr">PDF / Imprimer</button><small id="zl"></small><small data-k="hint"></small></div>
+<div class="sv"><svg id="svg"></svg></div></div>
+<div class="card" id="chk"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let zoom=1,LG='ar';
+const T={
+ar:{title:'مخطط بئر المصعد من الأعلى',lang:'اللغة',s1:'مقاسات البئر',s2:'الكابينة',s3:'الأبواب',s4:'السكك والمسافات',s5:'مضاد الوزن والسكك',
+SW:'عرض البئر',SD:'عمق البئر',WT:'سمك الجدار (للرسم)',CW:'عرض الكابينة',CD:'عمق الكابينة (بدون أبواب)',GM:'توزيع الفراغ الجانبي',GMa:'تلقائي حسب جهة الفتح',GMm:'يدوي',GP:'% للجهة اللي كيتفتح نحوها',gL:'الفراغ الأيسر',LF:'الباب الخارجي عن الجدار الأمامي',hintCab:'عمق الكابينة بدون أبواب. الأبواب كتزيد: 120 للجانبي والباطون، 60 للسونترال.',
+DT:'نوع الباب',DTc:'سونترال',DTt:'تيليسكوبي جانبي',DTs:'باطون (مفصلي)',DS:'الاتجاه',DL:'يسار',DR:'يمين',DW:'عرض باب الكابينة',LW:'عرض الباب الخارجي',DG:'الفرق بين البابين',TE:'بروز مجرى الباب',DO:'انحياز الأبواب عن محور الكابينة (+ يمين)',FR:'بروز الإطار في كل جهة',
+DBG:'DBG سكتي الكابينة',RT:'سكة الكابينة',BW:'عرض القاعدة',RH:'الارتفاع',RTh:'السمك',BK:'عرض لوح الحامل',
+CL:'وضع سكتي المضاد',CLb:'على الجدار الخلفي',CLo:'متقابلتان على الجدارين الجانبيين',CLs:'لاصقتان على جدار جانبي واحد',CSd:'الجدار الجانبي (اللصق)',CA:'مقاس المضاد',CAa:'تلقائي',CAm:'يدوي',
+RV:'بولي التحويل (renvoi)',RVn:'بدون renvoi (P = بولي المحرك)',RVy:'مع renvoi',P:'P = قطر بولي المحرك',CG:'بعد المضاد عن الجدار الخلفي (مع renvoi)',CS:'DBG سكتي المضاد',CO:'إزاحة المضاد (+ يمين)',CWw:'عرض إطار المضاد',CWt:'سمك إطار المضاد',SB:'حجر الموازنة',CB:'طول حامل المضاد (لاصق)',RT2:'سكة المضاد',BW2:'عرض القاعدة',RH2:'الارتفاع',T2:'السمك',
+hint:'مرّر الرسم بالأصبع',hintCw:'التلقائي كيحسب DBG المضاد وعرض الإطار باش يبقاو داخل البئر.',
+dShaft:'البئر',dCab:'الكابينة',dDoorC:'باب الكابينة',dDoorL:'الباب الخارجي',dGuideC:'سكة الكابينة',dCW:'مضاد الوزن',dStone:'حجر الموازنة',dAxis:'محور الكابينة',dZone:'مجال الباب',
+calc:'القيم المحسوبة',rL:'الفراغ الأيسر',rR:'الفراغ الأيمن',rB:'الفراغ الخلفي',rF:'الفراغ الأمامي (جهة الباب)',rBL:'طول حامل السكة اليسرى',rBR:'طول حامل السكة اليمنى',rCl:'فراغ بين السكة وجانب الكابينة',rP:'P الفعلية',rBW:'طول حامل المضاد',rW:'عرض فتحة الجدار',
+wB:'الفراغ الخلفي سالب: الكابينة خارجة من البئر',wD:'باب الكابينة أكبر من عرض الكابينة',wO:'المضاد أو سكته خارج البئر',wH:'المضاد يتداخل مع الكابينة',wF:'الباب الخارجي خارج البئر'},
+fr:{title:'Plan de gaine vue de dessus',lang:'Langue',s1:'Dimensions gaine',s2:'Cabine',s3:'Portes',s4:'Guides et entraxes',s5:'Contrepoids et guides',
+SW:'Largeur gaine',SD:'Profondeur gaine',WT:'Épaisseur mur (dessin)',CW:'Largeur cabine',CD:'Profondeur cabine (sans portes)',GM:'Répartition jeu latéral',GMa:'Auto selon ouverture',GMm:'Manuel',GP:'% côté ouverture',gL:'Jeu gauche',LF:'Porte palière / mur avant',hintCab:'Profondeur sans portes. Les portes ajoutent 120 (télescopique et battante) ou 60 (centrale).',
+DT:'Type de porte',DTc:'Centrale',DTt:'Télescopique latérale',DTs:'Battante béton',DS:'Sens',DL:'Gauche',DR:'Droite',DW:'Largeur porte cabine',LW:'Largeur porte palière',DG:'Écart portes',TE:'Débord rail porte',DO:'Décalage portes / axe cabine (+ droite)',FR:'Débord cadre de porte',
+DBG:'DBG guides cabine',RT:'Guide cabine',BW:'Semelle',RH:'Hauteur',RTh:'Épaisseur',BK:'Largeur support',
+CL:'Position guides contrepoids',CLb:'Mur arrière',CLo:'Opposés, murs latéraux',CLs:'Adjacents, un mur latéral',CSd:'Mur latéral (adjacent)',CA:'Dimension contrepoids',CAa:'Auto',CAm:'Manuel',
+RV:'Poulie de renvoi',RVn:'Sans renvoi (P = poulie moteur)',RVy:'Avec renvoi',P:'P = diamètre poulie moteur',CG:'Écart contrepoids mur arrière (avec renvoi)',CS:'DBG guides contrepoids',CO:'Décalage contrepoids (+ droite)',CWw:'Largeur cadre contrepoids',CWt:'Épaisseur cadre',SB:'Bloc de contrepoids',CB:'Longueur support (adjacent)',RT2:'Guide contrepoids',BW2:'Semelle',RH2:'Hauteur',T2:'Épaisseur',
+hint:'Faites défiler le plan',hintCw:'Auto calcule le DBG et la largeur du cadre pour rester dans la gaine.',
+dShaft:'Gaine',dCab:'Cabine',dDoorC:'Porte cabine',dDoorL:'Porte palière',dGuideC:'Guide cabine',dCW:'Contrepoids',dStone:'Bloc contrepoids',dAxis:'Axe cabine',dZone:'Zone porte',
+calc:'Valeurs calculées',rL:'Jeu gauche',rR:'Jeu droit',rB:'Jeu arrière',rF:'Jeu avant (côté porte)',rBL:'Support guide gauche',rBR:'Support guide droit',rCl:'Jeu guide – paroi cabine',rP:'P réel',rBW:'Support contrepoids',rW:'Ouverture mur',
+wB:'Jeu arrière négatif : la cabine sort de la gaine',wD:'Porte cabine plus large que la cabine',wO:'Contrepoids ou guide hors gaine',wH:'Contrepoids en conflit avec la cabine',wF:'Porte palière hors gaine'}
+};
+const tr=k=>(T[LG][k]||k);
+const AF=[['جهة الريغيلاتور','Côté régulateur'],['الريغيلاتور','Régulateur de vitesse (2 trous)'],['قطر الثقب','Diamètre trou (mm)'],['بعد أول ثقب','Écart 1er trou / languette guide (mm)'],['بعد بين الثقبين','Entraxe entre trous (mm)'],['بعد الثقبين','Écart trous / mur arrière (mm)'],['اسم الشركة','Nom de la société'],['كيبانو','Affiché uniquement sur Plan 2 / Trous.'],['يسار','Gauche'],['يمين','Droite']];
+function trTexts(){document.querySelectorAll('label:not([data-k]),summary:not([data-k]),small:not([data-k]),option:not([data-k])').forEach(e=>{if(e.dataset.ar===undefined)e.dataset.ar=e.textContent;let t=e.dataset.ar;if(LG=='fr'){AF.forEach(([a,f])=>{if(t.includes(a))t=f})}e.textContent=t})}
+function applyLang(){
+ trTexts();
+ document.documentElement.lang=LG;document.documentElement.dir=LG=='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-k]').forEach(e=>{e.textContent=tr(e.dataset.k)});
+ $('LG').value=LG;
+ if(!$('RT').innerHTML){
+  const rt=[['T120 (ref.)','120,90,16'],['T45','45,45,5'],['T50','50,50,5'],['T70/B','70,65,9'],['T75/B','75,62,10'],['T82/B','82,68,9'],['T89/B','89,62,16'],['T90/B','90,75,16'],['T114','114,89,16'],['T127/B','127,89,16']];
+  const o=rt.map(r=>`<option value="${r[1]}">${r[0]}</option>`).join('');
+  $('RT').innerHTML=o;$('RT2').innerHTML=o;$('RT').value='89,62,16';$('RT2').value='70,65,9';
+ }
+ draw();
+}
+function setRail(sel,a,b,c){const x=$(sel).value.split(',');$(a).value=x[0];$(b).value=x[1];$(c).value=x[2]}
+$('LG').onchange=$('LG').oninput=e=>{LG=e.target.value;applyLang()};
+$('RT').onchange=()=>{setRail('RT','BW','RH','RTh');draw()};
+$('RT2').onchange=()=>{setRail('RT2','BW2','RH2','T2');draw()};
+document.querySelectorAll('input,select').forEach(e=>{if(e.id!='RT'&&e.id!='RT2'&&e.id!='LG')e.oninput=draw});
+$('zp').onclick=()=>{zoom=Math.min(4,zoom*1.3);draw()};
+$('zm').onclick=()=>{zoom=Math.max(.6,zoom/1.3);draw()};
+let MODE=1;
+$('pr').onclick=()=>{window.print()};
+$('pl2').onclick=()=>{MODE=MODE==1?2:1;draw()};
+
+function L(x1,y1,x2,y2,a=''){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${a}/>`}
+function R(x,y,w,h,f,s){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f||'none'}" ${s||''}/>`}
+function tx(x,y,t,fs,an='middle',cls='l',rot=0){return `<text x="${x}" y="${y}" font-size="${fs}" text-anchor="${an}" class="${cls}"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}>${t}</text>`}
+function dH(x1,x2,y,t,fs){return `<g class="d">${L(x1,y,x2,y,'marker-start="url(#a)" marker-end="url(#a)"')}${L(x1,y-fs*.4,x1,y+fs*.4)}${L(x2,y-fs*.4,x2,y+fs*.4)}${tx((x1+x2)/2,y-fs*.3,t,fs*.7)}</g>`}
+function dV(y1,y2,x,t,fs){const mid=(y1+y2)/2;return `<g class="d">${L(x,y1,x,y2,'marker-start="url(#a)" marker-end="url(#a)"')}${L(x-fs*.4,y1,x+fs*.4,y1)}${L(x-fs*.4,y2,x+fs*.4,y2)}${tx(x-fs*.3,mid,t,fs*.7,'middle','l',-90)}</g>`}
+function ov(a,b){return a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h}
+
+function draw(){
+ const g=id=>parseFloat($(id).value)||0;
+ const SW=g('SW'),SD=g('SD'),WT=g('WT'),CW=g('CW'),CDb=g('CD'),DW=g('DW'),LW=g('LW'),DG=g('DG'),TE=g('TE'),DBG=g('DBG'),LF=g('LF'),FR=g('FR'),GP=g('GP')/100;
+ const DT=$('DT').value,DS=$('DS').value,CL=$('CL').value,CSd=$('CSd').value,RV=$('RV').value,CA=$('CA').value,GM=$('GM').value;
+ if(SW<=0||SD<=0||CW<=0||CDb<=0)return;
+ const AL=DT=='C'?60:120,CD=CDb+AL,LT=DT=='C'?45:90,DTk=LT;
+ let gL=g('gL');
+ if(GM=='A'){const lo=SW-CW;gL=Math.round(DT=='C'?lo/2:(DS=='L'?lo*GP:lo*(1-GP)));$('gL').value=gL}
+ $('gL').disabled=GM=='A';$('GP').disabled=GM!='A';
+ const cx=gL+CW/2,gR=SW-gL-CW,gB=SD-LF-LT-DG-CD,y1=gB+CD,yO=y1+DG,cy=gB+CDb/2;
+ const RH=g('RH'),T=g('RTh'),BK=g('BK'),BW2=g('BW2'),RH2=g('RH2'),T2=g('T2'),CB=g('CB'),CG=g('CG'),SB=g('SB'),P=g('P'),CO=g('CO'),cxw=cx+CO;
+ if(CA=='A'&&CL!='S'){const mh=Math.min(cxw,SW-cxw);let cs=CL=='B'?2*(mh-230):2*(mh-60-RH2-T2);cs=Math.max(300,Math.round(cs));$('CS').value=cs;$('CWw').value=Math.max(200,CL=='B'?cs-350:cs-80)}
+ $('CS').disabled=CA=='A'&&CL!='S';$('CWw').disabled=CA=='A'&&CL!='S';
+ const CS=g('CS'),CWw=g('CWw'),CWt=g('CWt');
+ const tipL=cx-DBG/2,tipR=cx+DBG/2,fL=tipL-RH-T,fR=tipR+RH+T,bL=fL,bR=SW-fR;
+ const dx=cx+g('DO'),ox=dx-DW/2,lx=dx-LW/2;
+ const fs=Math.max(SW,SD)/30,sw=fs/16,m=fs*6.5;
+ const bk=`stroke="var(--tx)" stroke-width="${sw}"`,F='var(--tx)',sk=`stroke="var(--tx)" stroke-width="${sw*1.5}"`;
+ const dsh=`stroke="var(--tx)" stroke-width="${sw}" stroke-dasharray="${fs*.3} ${fs*.2}"`;
+ const org=`stroke="#e8590c" stroke-width="${sw*1.5}"`;
+ let h=`<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="${fs*.45/sw}" markerHeight="${fs*.45/sw}" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--tx)"/></marker>
+ <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="${fs*.9}" markerHeight="${fs*.9}" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e8590c"/></marker>
+ <pattern id="hp" width="${fs*.8}" height="${fs*.8}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="${fs*.8}" stroke="var(--wall)" stroke-width="${sw}"/></pattern></defs>
+ <style>.d line,.d path{stroke:var(--tx);stroke-width:${sw}}.d text,.l{fill:var(--tx)}.t{fill:var(--mut)}</style>`;
+
+ // walls with front opening
+ const op0=lx-FR,op1=lx+LW+FR;
+ h+=R(-WT,-WT,SW+2*WT,WT,'url(#hp)',sk)+R(-WT,-WT,WT,SD+2*WT,'url(#hp)',sk)+R(SW,-WT,WT,SD+2*WT,'url(#hp)',sk)+R(-WT,SD,op0+WT,WT,'url(#hp)',sk)+R(op1,SD,SW+WT-op1,WT,'url(#hp)',sk);
+
+ // car: bare cabin + door zone
+ h+=R(gL,gB,CW,CDb,'var(--car)',`stroke="var(--ac)" stroke-width="${sw*2}"`);
+ h+=R(gL,gB+CDb,CW,AL,'var(--car)',dsh);
+ h+=tx(cx,cy-fs*.3,tr('dCab'),fs*1.1)+tx(cx,cy+fs*1.1,`${CW} × ${CDb}`,fs*1.1);
+
+ // axes crossing at car centre
+ const ax=`stroke="var(--ac)" stroke-width="${sw}" stroke-dasharray="${fs*.6} ${fs*.2} ${fs*.1} ${fs*.2}"`;
+ h+=L(cx,-WT-m,cx,SD+WT+m,ax)+L(-WT-m,cy,SW+WT+m,cy,ax);
+ h+=tx(cx+fs*.3,-WT-m+fs*.9,tr('dAxis'),fs*.8,'start','t');
+
+ // car guides (bottom/top shown at car axis)
+ h+=R(0,cy-BK/2,bL,BK,'var(--ln)',bk);
+ h+=R(fL,cy-g('BW')/2,T,g('BW'),F)+R(fL+T,cy-T/2,RH,T,F);
+ h+=R(fR-T,cy-g('BW')/2,T,g('BW'),F)+R(tipR,cy-T/2,RH,T,F)+R(fR,cy-BK/2,bR,BK,'var(--ln)',bk);
+ h+=dH(fL+T,tipL,cy-g('BW')/2-fs*.9,RH,fs*.9)+dV(cy-g('BW')/2,cy+g('BW')/2,fL-fs*1.2,g('BW'),fs*.9);
+ h+=tx((fR+SW)/2,cy+BK/2+fs*1.4,`${tr('dGuideC')} T=${T}`,fs*.8,'middle','t');
+
+ // counterweight
+ let cwY,frame,Pact=0,bw1=0,bw2=0;
+ const ryP=cy-P;
+ if(CL=='B'){
+  cwY=RV=='P'?ryP:CG+CWt/2;
+  const r1=cxw-CS/2,r2=cxw+CS/2,y0=cwY-(T2+RH2)/2,yb=y0+T2+RH2;
+  Pact=cy-cwY;bw1=y0;
+  [r1,r2].forEach(x=>{h+=R(x-BK/2,0,BK,Math.max(y0,0),'var(--ln)',bk)+R(x-BW2/2,y0,BW2,T2,F)+R(x-T2/2,y0+T2,T2,RH2,F)});
+  frame={x:cxw-CWw/2,y:cwY-CWt/2,w:CWw,h:CWt};
+  h+=R(frame.x,frame.y,frame.w,frame.h,'var(--ln)',bk);
+  h+=dH(r1,r2,yb+fs*3.6,CS,fs)+dV(y0,yb,r1-BW2/2-fs*1.2,T2+RH2,fs*.9);
+ }else if(CL=='O'){
+  cwY=RV=='P'?ryP:CG+CWt/2;
+  const tl=cxw-CS/2,tr2=cxw+CS/2,fo1=tl-RH2-T2,fo2=SW-(tr2+RH2+T2);
+  Pact=cy-cwY;bw1=fo1;bw2=fo2;
+  h+=R(0,cwY-BK/2,fo1,BK,'var(--ln)',bk)+R(fo1,cwY-BW2/2,T2,BW2,F)+R(fo1+T2,cwY-T2/2,RH2,T2,F);
+  h+=R(SW-fo2,cwY-BK/2,fo2,BK,'var(--ln)',bk)+R(SW-fo2-T2,cwY-BW2/2,T2,BW2,F)+R(SW-fo2-T2-RH2,cwY-T2/2,RH2,T2,F);
+  frame={x:cxw-CWw/2,y:cwY-CWt/2,w:CWw,h:CWt};
+  h+=R(frame.x,frame.y,frame.w,frame.h,'var(--ln)',bk);
+  h+=dH(tl,tr2,cwY+CWt/2+fs*1.4,CS,fs);
+ }else{
+  const yb2=RV=='P'?ryP-CS:CG+BW2/2,ya=RV=='P'?ryP:yb2+CS;
+  cwY=(ya+yb2)/2;Pact=cy-ya;bw1=CB;bw2=CB;
+  const side=CSd=='L';
+  [ya,yb2].forEach(y=>{
+   if(side){h+=R(0,y-BK/2,CB,BK,'var(--ln)',bk)+R(CB,y-BW2/2,T2,BW2,F)+R(CB+T2,y-T2/2,RH2,T2,F)}
+   else{h+=R(SW-CB,y-BK/2,CB,BK,'var(--ln)',bk)+R(SW-CB-T2,y-BW2/2,T2,BW2,F)+R(SW-CB-T2-RH2,y-T2/2,RH2,T2,F)}
+  });
+  const fx=side?CB+T2+RH2+fs*.6:SW-CB-T2-RH2-fs*.6-CWt;
+  frame={x:fx,y:yb2-BW2/2,w:CWt,h:ya-yb2+BW2};
+  h+=R(frame.x,frame.y,frame.w,frame.h,'none',dsh);
+  h+=dV(yb2,ya,side?CB+T2+RH2+fs*2.2:SW-CB-T2-RH2-fs*2.2,CS,fs);
+ }
+ // counterweight label, stone dimension and P
+ if(frame){
+  h+=tx(frame.x+frame.w/2,frame.y+frame.h/2+fs*.35,`${tr('dCW')} ${CWw}×${CWt}`,fs*.8);
+  h+=dH(frame.x,frame.x+frame.w,frame.y+frame.h+fs*1.6,`${tr('dStone')} ${SB}`,fs*.9);
+ }
+ h+=dV(cwY,cy,cx-CW*.3,`P ${Math.round(Pact)}`,fs);
+
+ // doors (sill on the front line)
+ const DO_=DS;
+ function leaves(x0,W,yT,th,outer){
+  let s='';
+  const e0=(DT=='C'||(DT=='T'&&DS=='L'))?x0-W/2:x0,e1=(DT=='C'||(DT=='T'&&DS=='R'))?x0+W*1.5:x0+W;
+  s+=R(e0-TE,yT,e1-e0+2*TE,th,'var(--ln)',bk);
+  if(DT=='S'){
+   s+=R(x0,yT,W,th,'var(--dr)',org);
+   const hx=DS=='L'?x0:x0+W,dir=DS=='L'?1:0,ex=DS=='L'?x0+W:x0;
+   s+=`<path d="M${ex} ${yT+th/2} A${W} ${W} 0 0 ${dir} ${hx} ${yT+th/2+W}" fill="none" ${dsh}/>`;
+  }else if(DT=='C'){
+   s+=R(x0,yT,W/2,th,'var(--dr)',org)+R(x0+W/2,yT,W/2,th,'var(--dr)',org);
+   s+=R(x0-W/2,yT,W/2,th,'none',dsh)+R(x0+W,yT,W/2,th,'none',dsh);
+   s+=L(x0+W*.48,yT-fs*.8,x0+W*.05,yT-fs*.8,`stroke="#e8590c" stroke-width="${sw*2}" marker-end="url(#ao)"`)+L(x0+W*.52,yT-fs*.8,x0+W*.95,yT-fs*.8,`stroke="#e8590c" stroke-width="${sw*2}" marker-end="url(#ao)"`);
+  }else{
+   s+=R(x0,yT,W/2,th,'var(--dr)',org)+R(x0+W/2,yT,W/2,th,'var(--dr)',org);
+   const xo=DS=='L'?x0-W:x0+W;
+   s+=R(xo,yT,W,th,'none',dsh);
+   s+=L(DS=='L'?x0+W*.8:x0+W*.2,yT-fs*.8,DS=='L'?x0+W*.1:x0+W*.9,yT-fs*.8,`stroke="#e8590c" stroke-width="${sw*2}" marker-end="url(#ao)"`);
+  }
+  return s;
+ }
+ h+=leaves(ox,DW,y1-DTk,DTk,false)+leaves(lx,LW,yO,LT,true);
+ const tn=DT=='C'?tr('DTc'):DT=='T'?tr('DTt'):tr('DTs');
+ h+=tx(dx,y1-DTk-fs*2.8,`${tr('dDoorC')} ${DW} (${tn})`,fs*.8);
+ h+=tx(dx,yO+LT+fs*2.4,`${tr('dDoorL')} ${LW}`,fs*.8);
+
+ // dimensions
+ const A=-WT-fs*1.8,B=-WT-fs*4.2,Lx=-WT-fs*1.8,Lx2=-WT-fs*4.2;
+ h+=dH(0,SW,B,SW,fs)+dH(0,gL,A,gL,fs)+dH(gL,gL+CW,A,CW,fs)+dH(gL+CW,SW,A,gR,fs);
+ h+=dV(0,SD,Lx2,SD,fs)+dV(0,gB,Lx,gB,fs*.9)+dV(gB,gB+CDb,Lx,CDb,fs*.9)+dV(gB+CDb,y1,Lx,AL,fs*.9)+dV(y1,yO,Lx,DG,fs*.9)+dV(yO,yO+LT,Lx,LT,fs*.9)+dV(yO+LT,SD,Lx,LF,fs*.9);
+ h+=dH(ox,ox+DW,SD+WT+fs*1.8,DW,fs*.9)+dH(lx,lx+LW,SD+WT+fs*4.2,LW,fs*.9);
+ h+=dH(tipL,tipR,cy+fs*.4,`DBG ${DBG}`,fs*.9);
+
+ // checks
+ const cl=(DBG-CW)/2;
+ const frameOut=frame.x<0||frame.y<0||frame.x+frame.w>SW||frame.y+frame.h>SD;
+ const rows=[[tr('rL'),gL,gL<0],[tr('rR'),gR,gR<0],[tr('rB'),gB,gB<0],[tr('rF'),LF,LF<0],[tr('rBL'),bL,bL<=0],[tr('rBR'),bR,bR<=0],[tr('rCl'),cl,cl<5],[tr('rP'),Pact,Pact<=0],[tr('rBW'),bw1,bw1<0],[tr('rW'),LW+2*FR,op0<0||op1>SW]];
+ let c=`<b style="font-size:15px">${tr('calc')}</b>`+rows.map(r=>`<div class="row"><span>${r[0]}</span><b class="${r[2]?'bad':''}">${Math.round(r[1]*10)/10}${r[2]?' ⚠':''}</b></div>`).join('');
+ if(gB<0)c+=`<div class="row"><span class="bad">⚠ ${tr('wB')}</span></div>`;
+ if(DW>CW)c+=`<div class="row"><span class="bad">⚠ ${tr('wD')}</span></div>`;
+ if(frameOut||bw1<0||bw2<0)c+=`<div class="row"><span class="bad">⚠ ${tr('wO')}</span></div>`;
+ if(ov(frame,{x:gL,y:gB,w:CW,h:CDb}))c+=`<div class="row"><span class="bad">⚠ ${tr('wH')}</span></div>`;
+ if(LF<0)c+=`<div class="row"><span class="bad">⚠ ${tr('wF')}</span></div>`;
+ $('chk').innerHTML=c;
+
+ if(MODE==2){
+  const hs=150,sp=Math.round(Pact),y2=cy-sp;
+  const hf=`fill="rgba(232,89,12,.35)" stroke="#e8590c" stroke-width="${sw*2}"`;
+  h+=R(cx-hs/2,cy-hs/2,hs,hs,null,hf)+R(cx-hs/2,y2-hs/2,hs,hs,null,hf);
+  h+=L(cx,cy,cx,y2,`stroke="#e8590c" stroke-width="${sw}" stroke-dasharray="${fs*.3} ${fs*.2}"`);
+  h+=tx(cx,cy+hs/2+fs*1.2,'150×150',fs*.8)+tx(cx,y2-hs/2-fs*.6,'150×150',fs*.8);
+  h+=dV(y2,cy,cx+hs/2+fs*1.2,`${sp}`,fs*.9);
+}
+if(MODE==2){
+ const hs=150,ycb=cy-Math.round(Pact),q=Math.round;
+ h+=dH(0,cx-hs/2,cy-hs/2-fs*1.2,`${q(cx-hs/2)}`,fs*.9)+dH(cx+hs/2,SW,cy-hs/2-fs*1.2,`${q(SW-cx-hs/2)}`,fs*.9);
+ h+=dH(0,cx-hs/2,ycb-hs/2-fs*1.2,`${q(cx-hs/2)}`,fs*.9)+dH(cx+hs/2,SW,ycb-hs/2-fs*1.2,`${q(SW-cx-hs/2)}`,fs*.9);
+ h+=dV(0,ycb-hs/2,cx-hs/2-fs*.8,`${q(ycb-hs/2)}`,fs*.9);
+}
+if(MODE==2){
+ const gD=g('gD')||60,gS=$('gSide').value,gx0=g('gX'),gy=g('gY'),gsp=g('gSp');
+ const xA=gS=='L'?tipL:tipR,xB=xA,yR=cy-T/2-gx0-gD/2-gsp,yB=yR;
+ const gf=`fill="rgba(31,78,156,.25)" stroke="var(--ac)" stroke-width="${sw*2}"`;
+ h+=`<circle cx="${xA}" cy="${yR+gsp}" r="${gD/2}" ${gf}/><circle cx="${xA}" cy="${yR}" r="${gD/2}" ${gf}/>`;
+ const yl=yR+gD/2+fs*1.4;
+ h+=dV(yR+gsp+gD/2,cy-T/2,xA+(gS=='L'?-1:1)*(gD/2+fs*1.2),`${gx0}`,fs*.9);
+ h+=dV(yR,yR+gsp,xA+(gS=='L'?1:-1)*(gD/2+fs*1.2),`${gsp}`,fs*.9);
+ h+=dV(gB,yR,xA-(gS=='L'?1:-1)*(gD/2+fs*1.2),`${Math.round(yR-gB)}`,fs*.9);
+ h+=tx(xA,yR+gsp-gD/2-fs*.4,`Ø${gD}`,fs*.8)+tx(xA,yR-gD/2-fs*.4,`Ø${gD}`,fs*.8);
+}
+const s=$('svg');
+ const vx=-WT-m,vy=-WT-m,vw=SW+2*WT+2*m,vh=SD+2*WT+2*m+fs*3;
+ s.setAttribute('viewBox',`${vx} ${vy} ${vw} ${vh}`);
+ s.style.width=(800*zoom)+'px';s.innerHTML=h;
+ $('zl').textContent=Math.round(zoom*100)+'%';
+}
+applyLang();
+</script>
+</body>
+</html>
