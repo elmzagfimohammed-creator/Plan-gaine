@@ -52,6 +52,17 @@ body>*:not(#printPack){display:none!important}
 .printDrawing svg{width:100%!important;height:100%!important;max-height:163mm!important}
 .printInfo{font-size:9pt;line-height:1.2}.printInfo .row{font-size:9pt}.printInfo table,.printTable table{font-size:8pt!important;border-collapse:collapse}.printTable .sv,.printInfo .sv{background:white;color:black;overflow:visible}.printTable h4,.printInfo h4{color:#1f4e9c!important}.printTable{font-size:9pt}.printInfo h3{font-size:11pt;margin:2mm 0}.printInfo small{font-size:8pt}.printTable ul{font-size:9pt!important}
 }
+
+#printPreviewBar{display:none}
+body.previewing #printPreviewBar{display:flex;position:sticky;top:0;z-index:1000;gap:12px;padding:12px;background:#fff;color:#172235}
+body.previewing > *:not(#printPack):not(#printPreviewBar){display:none!important}
+body.previewing #printPack{display:block;background:#fff;color:#172235;direction:ltr}
+body.previewing .printSheet{padding:12px;border-bottom:2px solid #aaa}
+body.previewing .printHead{font-size:20px;font-weight:bold;color:#1f4e9c}
+body.previewing .printCols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+body.previewing .printDrawing{--tx:#111;--sv:#fff;--mut:#333;--ac:#1f4e9c;--ln:#999}
+body.previewing .printDrawing svg{background:#fff;width:100%!important;height:auto!important}
+@media print{body.previewing #printPreviewBar{display:none!important}body.previewing .printSheet{padding:0;border:0}body.previewing .printDrawing svg{height:100%!important}}
 </style>
 </head>
 <body>
@@ -160,7 +171,7 @@ body>*:not(#printPack){display:none!important}
 <div id="res5"></div>
 </div>
 <details open><summary>Page 5 : Tableau des niveaux et des portes palières</summary><div id="res4"></div></details>
-<div id="printPack"></div>
+<div id="printPreviewBar"><button id="printNow">Imprimer / PDF</button><button id="printBack">Retour au programme</button></div><div id="printPack"></div>
 <script>
 var g=id=>parseFloat($(id).value)||0;
 var C=(x,y,r,f,s='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${s}/>`;
@@ -672,9 +683,11 @@ function printAll(){
  section('3 — Plan de dalle et réservations','svg3','res3',['R3W','R1F','R12','R3D','R3O','R34']);
  section('4 — Réservation et fixation de la porte palière','svg5','res5',['P5T','P5RW','P5OH','P5PW','P5PH','P5MG','P5MD','P5MT','P5JB','P5JH','P5SEU','P5LB','P5LH','P5UB','P5UH','P5HO']);
  section('5 — Tableau des niveaux et portes palières',null,'res4',[]);
- window.print();
+ document.body.classList.add('previewing');window.scrollTo(0,0);
 }
-$('pr').onclick=printAll;
+$('pr').onclick=()=>{try{printAll()}catch(e){alert('Erreur impression : '+e.message)}};
+$('printNow').onclick=()=>window.print();
+$('printBack').onclick=()=>{document.body.classList.remove('previewing');window.scrollTo(0,0)};
 
 </script>
 </body>
