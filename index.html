@@ -29,7 +29,7 @@ small{color:var(--mut);font-size:12px}
 @page{size:A4 landscape;margin:10mm}
 @media print{
 body{background:#fff;color:#000;max-width:none;padding:0;margin:0}
-body>*:not(.dwcard):not(#chk){display:none!important}
+body>*:not(.dwcard):not(#chk):not(.p5wrap):not(#printPack){display:none!important}
 .dwcard,#chk{display:block!important;border:none;background:#fff;padding:0;margin:0}
 .noprint{display:none!important}
 .plogo{display:block!important;text-align:center;margin-bottom:4mm}
@@ -37,6 +37,20 @@ body>*:not(.dwcard):not(#chk){display:none!important}
 svg{width:100%!important;max-height:160mm}
 .row{font-size:10pt;color:#000}
 :root{--tx:#000;--mut:#333;--ln:#999;--car:#e8efff;--wall:#777;--sv:#fff;--ac:#1f4e9c}
+}
+.p5wrap{padding:10px;margin-top:12px}.p5wrap .noprint,.p5in{display:block}@media print{.p5in{display:none!important}.p5wrap{padding:0;margin:0;background:#fff}.p5wrap svg{background:#fff}}
+#printPack{display:none}
+@media print{
+@page{size:A4 landscape;margin:9mm}
+body>*:not(#printPack){display:none!important}
+#printPack{display:block!important;color:#172235;background:white;direction:ltr}
+.printSheet{height:190mm;box-sizing:border-box;break-after:page;page-break-after:always;overflow:hidden;font-family:Arial,sans-serif}
+.printSheet:last-child{break-after:auto;page-break-after:auto}
+.printHead{font-size:19pt;font-weight:800;color:#1f4e9c;border-bottom:2px solid #1f4e9c;padding:2mm 0 3mm;margin-bottom:4mm}
+.printCols{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
+.printDrawing{height:163mm;display:flex;align-items:center;justify-content:center;--tx:#111;--mut:#333;--ln:#d5dae2;--car:#e8efff;--wall:#777;--sv:#fff;--ac:#1f4e9c;--dr:#ffd8a8}
+.printDrawing svg{width:100%!important;height:100%!important;max-height:163mm!important}
+.printInfo{font-size:9pt;line-height:1.2}.printInfo .row{font-size:9pt}.printInfo table,.printTable table{font-size:8pt!important;border-collapse:collapse}.printTable .sv,.printInfo .sv{background:white;color:black;overflow:visible}.printTable h4,.printInfo h4{color:#1f4e9c!important}.printTable{font-size:9pt}.printInfo h3{font-size:11pt;margin:2mm 0}.printInfo small{font-size:8pt}.printTable ul{font-size:9pt!important}
 }
 </style>
 </head>
@@ -102,13 +116,57 @@ svg{width:100%!important;max-height:160mm}
 <details open><summary>الريغيلاتور دو فيتاس (ثقبين)</summary><div class="g"><div><label>قطر الثقب (مم)</label><input id="gD" type="number" value="60"></div><div><label>جهة الريغيلاتور</label><select id="gSide"><option value="L">يسار</option><option value="R" selected>يمين</option></select></div><div><label>بعد أول ثقب عن لسان الكابينة (مم)</label><input id="gX" type="number" value="140"></div><div><label>بعد الثقبين عن الجدار الخلفي (مم)</label><input id="gY" type="number" value="300"></div><div><label>بعد بين الثقبين (من المركز للمركز، مم)</label><input id="gSp" type="number" value="320"></div></div><small>كيبانو فالتخطيط الثاني (Plan 2 / Trous) فقط.</small></details>
 <div class="card noprint"><label>اسم الشركة (يظهر فالمخطط وفالـ PDF)</label><input id="compName" type="text" value="" style="direction:rtl"></div>
 <div class="plogo"><img id="logo" alt="" style="max-height:60px"></div>
-<div class="card dwcard"><div class="z noprint"><button id="zm">−</button><button id="zp">+</button><button id="pl2">Plan 2 / Trous</button><button id="pr">PDF / Imprimer</button><small id="zl"></small><small data-k="hint"></small></div>
+<div class="card dwcard"><div class="z noprint"><button id="zm">−</button><button id="zp">+</button><button id="pl2">Plan 2 / Trous</button><button id="pr">Imprimer tous les plans / PDF</button><small id="zl"></small><small data-k="hint"></small></div>
 <div class="sv"><svg id="svg"></svg></div></div>
 <div class="card" id="chk"></div>
+<details open><summary>Page 2 : Coupe verticale de la gaine</summary><div class="g"><div><label>Nombre d'arrêts</label><input id="nL2" type="number" min="2" max="8" value="2"></div><div><label>Premier niveau</label><select id="f2"><option value="-2">-2</option><option value="-1">-1</option><option value="0" selected>RDC</option><option value="1">1</option></select></div><div><label>Profondeur fosse (mm)</label><input id="PIT2" type="number" value="1000"></div><div><label>Table moteur au-dessus du dernier niveau (mm)</label><input id="PLAT2" type="number" value="850"></div><div><label>Hauteur de passage porte (mm)</label><input id="DH2" type="number" value="2300"></div></div><div class="g" id="ints2"></div><div class="g"><div><label>Saillie du seuil vers la gaine (mm)</label><input id="SEU" type="number" value="120"></div><div><label>Espace machinerie au-dessus de la dalle (mm)</label><input id="MACH" type="number" value="1000"></div><div><label>Hauteur des chaînages (mm)</label><input id="CHH" type="number" value="200"></div><div><label>Espacement vertical des chaînages (mm)</label><input id="CHS" type="number" value="2000"></div><div><label>Distance 1er chaînage / fond de cuvette (mm)</label><input id="CHD" type="number" value="500"></div></div><div class="sv" style="--tx:#e8ecf2;--ln:#3a4558;--wall:#6b7890;--sv:#0d1117;--car:#25344d;--ac:#7fb0ff;--dr:#7a4d12;background:#0d1117"><svg id="svg2"></svg></div><div id="res2"></div></details><details open><summary>Page 3 : Plan de dalle et réservations (maçon / coffreur)</summary><div class="g"><div><label>Côté câbles : taille carrée (mm)</label><input id="R3W" type="number" value="150"></div><div><label>R1 : distance de la face avant intérieure (mm)</label><input id="R1F" type="number" value="650"></div><div><label>Entraxe R1–R2 (mm, R2 vers le mur arrière)</label><input id="R12" type="number" value="560"></div><div><label>Régulateur : Ø (mm)</label><input id="R3D" type="number" value="60"></div><div><label>R3 : distance du nez du guide avant (mm, vers l'arrière)</label><input id="R3O" type="number" value="120"></div><div><label>Entraxe R3–R4 (mm, R4 vers l'arrière)</label><input id="R34" type="number" value="300"></div></div><div class="sv"><svg id="svg3"></svg></div><div id="res3"></div></details>
 
+<div class="p5wrap">
+<h2 style="font-size:17px;color:#1f4e9c;margin:4px 0">Page 4 : Réservation et fixation de la porte palière – vue de face</h2>
+<div class="p5in">
+<div class="g">
+<div><label>Largeur de la baie (mm)</label><input id="P5RW" type="number" value="1140"></div>
+<div><label>Hauteur de la baie (mm)</label><input id="P5OH" type="number" value="2420"></div>
+<div><label>Largeur de la porte (mm)</label><input id="P5PW" type="number" value="800"></div>
+<div><label>Hauteur totale de la porte, traverse comprise (mm)</label><input id="P5PH" type="number" value="2160"></div>
+<div class="w"><label>Type de porte</label><select id="P5T"><option value="C">Centrale à deux vantaux</option><option value="TL">Télescopique – ouverture à gauche</option><option value="TR">Télescopique – ouverture à droite</option></select></div>
+<div><label>Source des dimensions de porte</label><select id="P5MODE"><option value="manual">Manuel</option><option value="auto">Récupérées des pages 1 à 4</option></select></div>
+<div><label>Jeu en haut (fond de baie, mm)</label><input id="P5JH" type="number" value="60"></div>
+<div><label>Jeu latéral gauche JG (mm)</label><input id="P5JG" type="number" value="50"></div>
+<div><label>Jeu latéral droit JD (mm, calculé)</label><input id="P5JD" type="number" value="50"></div>
+</div>
+<div style="margin:6px 0"><button class="btn" id="P5C">Centrer (JG = JD)</button></div>
+<details><summary>Paramètres avancés (page 5)</summary><div class="g">
+<div><label>Montant gauche (mm)</label><input id="P5MG" type="number" value="120"></div>
+<div><label>Montant droit (mm)</label><input id="P5MD" type="number" value="120"></div>
+<div><label>Traverse supérieure (mm)</label><input id="P5MT" type="number" value="200"></div>
+<div><label>Jeu inférieur JB, seuil / dalle (mm)</label><input id="P5JB" type="number" value="30"></div>
+<div><label>Linteau : épaisseur (mm)</label><input id="P5LIN" type="number" value="250"></div>
+<div><label>Mur gauche : épaisseur (mm)</label><input id="P5WL" type="number" value="250"></div>
+<div><label>Mur droit : épaisseur (mm)</label><input id="P5WR" type="number" value="250"></div>
+<div><label>Dalle inférieure : épaisseur (mm)</label><input id="P5DAL" type="number" value="200"></div>
+<div><label>Seuil : épaisseur (mm)</label><input id="P5SEU" type="number" value="30"></div>
+<div><label>Pattes inf. : largeur (mm)</label><input id="P5LB" type="number" value="60"></div>
+<div><label>Pattes inf. : hauteur (mm)</label><input id="P5LH" type="number" value="30"></div>
+<div><label>Patte inf. gauche : retrait (mm)</label><input id="P5LO1" type="number" value="100"></div>
+<div><label>Patte inf. droite : retrait (mm)</label><input id="P5LO3" type="number" value="100"></div>
+<div><label>Pattes sup. : largeur (mm)</label><input id="P5UB" type="number" value="60"></div>
+<div><label>Pattes sup. : hauteur (mm)</label><input id="P5UH" type="number" value="60"></div>
+<div><label>Pattes sup. : retrait (mm)</label><input id="P5UO" type="number" value="100"></div>
+<div><label>Diamètre trou de fixation (mm)</label><input id="P5HO" type="number" value="14"></div>
+</div></details>
+</div>
+<div class="sv"><svg id="svg5"></svg></div>
+<div id="res5"></div>
+</div>
+<details open><summary>Page 5 : Tableau des niveaux et des portes palières</summary><div id="res4"></div></details>
+<div id="printPack"></div>
 <script>
+var g=id=>parseFloat($(id).value)||0;
+var C=(x,y,r,f,s='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${s}/>`;
+
 const $=id=>document.getElementById(id);
-let zoom=1,LG='ar';
+let zoom=1,LG='fr';
 const T={
 ar:{title:'مخطط بئر المصعد من الأعلى',lang:'اللغة',s1:'مقاسات البئر',s2:'الكابينة',s3:'الأبواب',s4:'السكك والمسافات',s5:'مضاد الوزن والسكك',
 SW:'عرض البئر',SD:'عمق البئر',WT:'سمك الجدار (للرسم)',CW:'عرض الكابينة',CD:'عمق الكابينة (بدون أبواب)',GM:'توزيع الفراغ الجانبي',GMa:'تلقائي حسب جهة الفتح',GMm:'يدوي',GP:'% للجهة اللي كيتفتح نحوها',gL:'الفراغ الأيسر',LF:'الباب الخارجي عن الجدار الأمامي',hintCab:'عمق الكابينة بدون أبواب. الأبواب كتزيد: 120 للجانبي والباطون، 60 للسونترال.',
@@ -299,9 +357,9 @@ function draw(){
  if(MODE==2){
   const hs=150,sp=Math.round(Pact),y2=cy-sp;
   const hf=`fill="rgba(232,89,12,.35)" stroke="#e8590c" stroke-width="${sw*2}"`;
-  h+=R(cx-hs/2,cy-hs/2,hs,hs,null,hf)+R(cx-hs/2,y2-hs/2,hs,hs,null,hf);
+  h+=`<circle cx="${cx}" cy="${cy}" r="${hs/2}" ${hf}/><circle cx="${cx}" cy="${y2}" r="${hs/2}" ${hf}/>`;
   h+=L(cx,cy,cx,y2,`stroke="#e8590c" stroke-width="${sw}" stroke-dasharray="${fs*.3} ${fs*.2}"`);
-  h+=tx(cx,cy+hs/2+fs*1.2,'150×150',fs*.8)+tx(cx,y2-hs/2-fs*.6,'150×150',fs*.8);
+  h+=tx(cx,cy+hs/2+fs*1.2,'Ø150',fs*.8)+tx(cx,y2-hs/2-fs*.6,'Ø150',fs*.8);
   h+=dV(y2,cy,cx+hs/2+fs*1.2,`${sp}`,fs*.9);
 }
 if(MODE==2){
@@ -328,6 +386,296 @@ const s=$('svg');
  $('zl').textContent=Math.round(zoom*100)+'%';
 }
 applyLang();
+
+const nm2=v=>v==0?'RDC':String(v);
+const lv2=i=>nm2(parseInt($('f2').value)+i);
+const nL2=()=>Math.max(2,Math.min(8,parseInt($('nL2').value)||2));
+function buildInts2(){
+ const box=$('ints2'),old=[...box.querySelectorAll('input')].map(e=>e.value);
+ box.innerHTML='';const N=nL2();
+ for(let i=0;i<N;i++){
+  const d=document.createElement('div');const last=(i==N-1);
+  d.innerHTML=last?`<label>Au-dessus de ${lv2(i)} : jusqu'au plancher machinerie (mm)</label><input type="number" class="ints2" value="${old[i]||850}">`:`<label>De ${lv2(i)} à ${lv2(i+1)} (mm)</label><input type="number" class="ints2" value="${old[i]||3000}">`;
+  box.appendChild(d);
+ }
+ box.querySelectorAll('input').forEach(e=>e.addEventListener('input',draw2));
+}
+function draw2(){try{_draw2c()}catch(e){$('res2').innerHTML='<b style="color:#ff6b6b">Erreur : '+e.message+'</b>'}}
+function _draw2c(){
+ const N=nL2(),D=g('SD'),WT=g('WT')||200,PITc=g('PIT2'),PLAT=g('PLAT2'),DH=g('DH2'),DW=g('DW')||800;
+ const SEU=g('SEU')||120,MACH=g('MACH')||1000,CHH=g('CHH')||200,CHS=g('CHS')||2000,CHD=g('CHD')||500;
+ const CAR=g('CD')||900,P=g('P')||560;const RV=$('RV').value;
+ const iv=[...document.querySelectorAll('.ints2')].map(e=>parseFloat(e.value)||0);
+ const z=[0];for(let i=0;i<N-1;i++)z.push(z[i]+(iv[i]||0));
+ const RAD=300,SLAB=250,LINT=300,CARB=100,CARH=2200,CWH=1800;
+ const bot=-PITc-RAD;
+ const ovh=(iv[N-1]>0?iv[N-1]:PLAT);
+ const slabBot=z[N-1]+ovh,slabTop=slabBot+SLAB,top=slabTop+MACH;
+ const fs=Math.max(D,top-bot)/38,sw=fs/16,Y=v=>top-v;
+ const ink='#e8ecf2',con='#5b6575';
+ const RC=(x,a,b,w,f,st)=>`<rect x="${x}" y="${Y(b)}" width="${w}" height="${b-a}" fill="${f}" ${st||''}/>`;
+ const HX=(x,a,b,w)=>RC(x,a,b,w,'url(#hpm)',`stroke="${ink}" stroke-width="${sw*.6}"`);
+ const CN=(x,a,b,w)=>RC(x,a,b,w,con,`stroke="${ink}" stroke-width="${sw*.6}"`);
+ const LN=(x1,a1,x2,a2,st)=>`<line x1="${x1}" y1="${Y(a1)}" x2="${x2}" y2="${Y(a2)}" ${st}/>`;
+ let h=`<defs><pattern id="hpm" width="${fs*.7}" height="${fs*.7}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="${fs*.7}" stroke="#8892a4" stroke-width="${sw*.8}"/></pattern></defs>`;
+ h+=CN(-WT,bot,bot+RAD,D+2*WT);
+ h+=HX(D,bot+RAD,slabTop,WT);
+ let prev=bot+RAD;
+ for(let i=0;i<N;i++){
+  const zi=z[i];
+  h+=HX(-WT,prev,zi-SEU,WT);
+  h+=CN(-WT,zi-SEU,zi,WT+SEU);
+  h+=CN(-WT,zi+DH,zi+DH+LINT,WT);
+  prev=zi+DH+LINT;
+ }
+ h+=HX(-WT,prev,slabBot,WT);
+ for(let yc=bot+RAD+CHD;yc+CHH<=slabBot;yc+=CHS){
+  const clash=z.some(zi=>yc<zi+DH+LINT+SEU&&yc+CHH>zi-SEU);
+  if(!clash)h+=CN(-WT,yc,yc+CHH,WT);
+  h+=CN(D,yc,yc+CHH,WT);
+ }
+ h+=CN(-WT,slabBot,slabTop,D+2*WT);
+ const cxC=D/2,cwX=D-80-250,carL=(D-CAR)/2,carR=carL+CAR;
+ h+=`<rect x="${carL+CAR*.25-40}" y="${Y(slabTop)}" width="80" height="${SLAB}" fill="none" stroke="${ink}" stroke-dasharray="${fs*.3} ${fs*.2}" stroke-width="${sw}"/>`;
+ h+=`<rect x="${cwX+125-40}" y="${Y(slabTop)}" width="80" height="${SLAB}" fill="none" stroke="${ink}" stroke-dasharray="${fs*.3} ${fs*.2}" stroke-width="${sw}"/>`;
+ const gl=`stroke="#7fb0ff" stroke-width="${sw}"`;
+ h+=LN(carL-60,bot+RAD,carL-60,slabBot,gl)+LN(carR+60,bot+RAD,carR+60,slabBot,gl);
+ h+=LN(cwX-40,bot+RAD,cwX-40,slabBot,`stroke="${ink}" stroke-width="${sw}"`)+LN(cwX+290,bot+RAD,cwX+290,slabBot,`stroke="${ink}" stroke-width="${sw}"`);
+ h+=`<rect x="${carL}" y="${Y(z[0]+CARB+CARH)}" width="${CAR}" height="${CARH}" fill="#25344d" stroke="#7fb0ff" stroke-width="${sw*2}"/>`;
+ h+=`<rect x="${cwX}" y="${Y(slabBot-200)}" width="250" height="${CWH}" fill="none" stroke="${ink}" stroke-width="${sw*1.2}"/>`;
+ const sy=slabTop+MACH*.45;
+ h+=`<rect x="${cxC-350}" y="${Y(slabTop+120)}" width="700" height="120" fill="${con}" stroke="${ink}" stroke-width="${sw}"/>`;
+ h+=`<circle cx="${cxC}" cy="${Y(sy)}" r="${P/2}" fill="none" stroke="${ink}" stroke-width="${sw*1.5}"/>`;
+ if(RV=='O') h+=`<circle cx="${cwX+125}" cy="${Y(slabTop+MACH*.8)}" r="${P*.3}" fill="none" stroke="${ink}" stroke-width="${sw*1.5}"/>`;
+ h+=LN(cxC-P/2,sy,carL+CAR*.25,slabTop,`stroke="${ink}" stroke-width="${sw}"`);
+ h+=LN(carL+CAR*.25,slabTop,carL+CAR*.25,z[0]+CARB+CARH,`stroke="${ink}" stroke-width="${sw}"`);
+ h+=LN(cxC+P/2,sy,cwX+125,slabTop,`stroke="${ink}" stroke-width="${sw}"`);
+ h+=LN(cwX+125,slabTop,cwX+125,slabBot-200,`stroke="${ink}" stroke-width="${sw}"`);
+ const DL=-WT-fs*2;
+ h+=dV(Y(0),Y(-PITc),DL-fs*4,`${PITc}`,fs*.8);
+ for(let i=0;i<N;i++) h+=dV(Y(z[i]+DH),Y(z[i]),DL,`${DH}`,fs*.8);
+ for(let i=0;i<N-1;i++) h+=dV(Y(z[i+1]),Y(z[i]),DL-fs*8,`${iv[i]||0}`,fs*.8);
+ h+=dV(Y(slabBot),Y(bot+RAD),DL-fs*12,`${Math.round(slabBot-bot-RAD)}`,fs*.8);
+ const DR=D+WT+fs*2;
+ h+=dV(Y(slabTop),Y(slabBot),DR,`${SLAB}`,fs*.8)+dV(Y(top),Y(slabTop),DR,`${MACH}`,fs*.8);
+ for(let i=0;i<N;i++) h+=`<text x="${DR+fs*1.5}" y="${Y(z[i])+fs*.3}" font-size="${fs*.8}" fill="${ink}">${lv2(i)}</text>`;
+ h+=dH(-WT,D+WT,Y(bot)+fs*3,`${D+2*WT}`,fs*.8);
+ const vx=-WT-fs*14,vy=-fs*3,vw=D+2*WT+fs*30,vh=(top-bot)+fs*6;
+ const mc=vx+vw/2;
+ const s=$('svg2');s.style.width='100%';s.style.height='auto';
+ s.setAttribute('viewBox',`${vx} ${vy} ${vw} ${vh}`);
+ s.innerHTML='<g transform="translate('+(2*mc)+',0) scale(-1,1)">'+h+'</g>';
+ s.querySelectorAll('text').forEach(t=>{const x=parseFloat(t.getAttribute('x'))||0,ex=t.getAttribute('transform')||'';t.setAttribute('transform','translate('+(2*x)+',0) scale(-1,1) '+ex)});
+ $('res2').innerHTML=`<b>Hauteur intérieure totale : ${Math.round(top-bot)} mm</b><br><small>Cuvette ${PITc} mm · Course ${z[N-1]} mm · Dalle ${SLAB} mm · Machinerie ${MACH} mm · Seuil ${SEU} mm · Valeurs à valider techniquement avant exécution.</small>`;
+}
+['SEU','MACH','CHH','CHS','CHD','SD','WT','PIT2','PLAT2','DH2','DW','CW','CD','P'].forEach(id=>{const e=$(id);if(e)e.addEventListener('input',draw2)});
+$('RV').addEventListener('change',draw2);
+$('nL2').addEventListener('input',()=>{buildInts2();draw2()});
+$('f2').addEventListener('change',()=>{buildInts2();draw2()});
+
+function draw3(){
+ const SW=g('SW'),SD=g('SD'),WT=g('WT')||200,CW=g('CW'),CDb=g('CD'),DT=$('DT').value,LF=g('LF'),DG=g('DG'),DBG=g('DBG'),gL=g('gL'),RT=g('RTh')||16;
+ const TR=g('R3W')||150,F1=g('R1F'),SP12=g('R12'),HR=g('R3D')||60,RO=g('R3O'),SP34=g('R34');
+ if(SW<=0||SD<=0||CDb<=0)return;
+ const AL=DT=='C'?60:120,CD=CDb+AL,LT=DT=='C'?45:90;
+ const gB=SD-LF-LT-DG-CD,cy=gB+CDb/2,cx=gL+CW/2,tipR=cx+DBG/2;
+ const noseRear=cy+RT/2;
+ const R1={n:'R1',k:'Câbles de traction',x:cx,v:F1,sh:'sq',s:TR};
+ const R2={n:'R2',k:'Câbles de traction',x:cx,v:F1+SP12,sh:'sq',s:TR};
+ const R3={n:'R3',k:'Régulateur de vitesse',x:tipR,v:(SD-noseRear)+RO,sh:'c',s:HR};
+ const R4={n:'R4',k:'Régulateur de vitesse',x:tipR,v:(SD-noseRear)+RO+SP34,sh:'c',s:HR};
+ const res=[R1,R2,R3,R4];
+ const fs=Math.max(SW,SD)/30,sw=fs/16,ink='#e8ecf2',org='#ff8a3d';
+ let h=`<defs><pattern id="hp4" width="${fs*.7}" height="${fs*.7}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="${fs*.7}" stroke="#8892a4" stroke-width="${sw*.8}"/></pattern></defs>`;
+ const Yp=v=>SD-v;
+ h+=`<rect x="${-WT}" y="${-WT}" width="${SW+2*WT}" height="${WT}" fill="url(#hp4)"/>`;
+ h+=`<rect x="${-WT}" y="${SD}" width="${SW+2*WT}" height="${WT}" fill="url(#hp4)"/>`;
+ h+=`<rect x="${-WT}" y="0" width="${WT}" height="${SD}" fill="url(#hp4)"/>`;
+ h+=`<rect x="${SW}" y="0" width="${WT}" height="${SD}" fill="url(#hp4)"/>`;
+ h+=`<rect x="0" y="0" width="${SW}" height="${SD}" fill="none" stroke="${ink}" stroke-width="${sw*1.5}"/>`;
+ for(const r of res){
+  const yy=Yp(r.v);
+  if(r.sh=='sq') h+=`<rect x="${r.x-r.s/2}" y="${yy-r.s/2}" width="${r.s}" height="${r.s}" fill="rgba(255,138,61,.25)" stroke="${org}" stroke-width="${sw*2}"/>`;
+  else h+=`<circle cx="${r.x}" cy="${yy}" r="${r.s/2}" fill="rgba(255,138,61,.25)" stroke="${org}" stroke-width="${sw*2}"/>`;
+  h+=`<text x="${r.x+r.s/2+fs*.4}" y="${yy-fs*.4}" font-size="${fs*.8}" fill="${ink}">${r.n}</text>`;
+ }
+ h+=`<line x1="${cx}" y1="${-fs*2}" x2="${cx}" y2="${SD+fs*2}" stroke="#7fb0ff" stroke-width="${sw}" stroke-dasharray="${fs*.6} ${fs*.2} ${fs*.1} ${fs*.2}"/>`;
+ h+=dH(0,SW,SD+fs*2.2,`${SW}`,fs*.9);
+ h+=dV(0,SD,-fs*2.2,`${SD}`,fs*.9);
+ h+=dV(0,F1,SW+fs*1.6,`${Math.round(F1)}`,fs*.8);
+ h+=dV(F1,F1+SP12,SW+fs*1.6,`${Math.round(SP12)}`,fs*.8);
+ h+=dV(F1+SP12,SD,SW+fs*1.6,`${Math.round(SD-F1-SP12)}`,fs*.8);
+ h+=dH(cx,tipR,-fs*1.2,`${Math.round(tipR-cx)}`,fs*.8);
+ const vx=-WT-fs*6,vy=-fs*4,vw=SW+2*WT+fs*12,vh=SD+2*WT+fs*8;
+ const sv=$('svg3');sv.style.width='100%';sv.style.height='auto';
+ sv.setAttribute('viewBox',`${vx} ${vy} ${vw} ${vh}`);sv.innerHTML=h;
+ const warns=[];
+ for(const r of res){ if(r.x-r.s/2<0||r.x+r.s/2>SW||r.v-r.s/2<0||r.v+r.s/2>SD) warns.push(r.n+' hors limites'); }
+ for(let i=0;i<res.length;i++)for(let j=i+1;j<res.length;j++){
+  const a=res[i],b=res[j],sa=a.s/2,sb=b.s/2;
+  if(Math.abs(a.x-b.x)<sa+sb&&Math.abs(a.v-b.v)<sa+sb) warns.push(a.n+' chevauche '+b.n);
+ }
+ const row=r=>`<tr><td>${r.n}</td><td>${r.k}</td><td>${r.sh=='sq'?'Carré '+r.s+'×'+r.s:'Ø'+r.s}</td><td>${Math.round(r.x)}</td><td>${Math.round(r.v)}</td></tr>`;
+ $('res3').innerHTML=`<table style="width:100%;font-size:13px;border-collapse:collapse"><tr><th>Réf.</th><th>Usage</th><th>Forme / dimension</th><th>X (mm)</th><th>Y depuis face avant (mm)</th></tr>${res.map(row).join('')}</table><small>Origine : angle intérieur avant-gauche de la gaine. X vers la droite, Y vers l'arrière.</small>`+(warns.length?`<div class="bad">⚠ ${warns.join(' · ')}</div>`:`<div class="ok">Aucun chevauchement, toutes les réservations dans la gaine.</div>`);
+}
+['R3W','R1F','R12','R3D','R3O','R34'].forEach(id=>$(id).addEventListener('input',draw3));
+['SW','SD','CW','CD','DBG','DT','DG','LF','gL','GM','GP','RTh'].forEach(id=>{const e=$(id);if(e){e.addEventListener('input',draw3);e.addEventListener('change',draw3)}});
+function draw4(){
+ const N=nL2(),PIT=g('PIT2'),DH=g('DH2'),LW=g('LW')||800,DO=g('DO'),DT=$('DT').value,DS=$('DS').value;
+ const iv=[...document.querySelectorAll('.ints2')].map(e=>parseFloat(e.value)||0);
+ const z=[0];for(let i=0;i<N-1;i++)z.push(z[i]+(iv[i]||0));
+ const LINT=300,SILLH=120;
+ const typeTxt=DT=='C'?'Centrale':DT=='T'?'Télescopique latérale':'Battante béton';
+ const sensTxt=DT=='C'?'Centrale (2 battants)':(DS=='L'?'Ouverture à gauche':'Ouverture à droite');
+ const warnsAll=[];let rows='';
+ for(let i=0;i<N;i++){
+  const hi=(i<N-1)?iv[i]:null;const obs=[];
+  if(hi!==null&&hi<DH+LINT+SILLH) obs.push('⚠ Hauteur entre niveaux trop faible pour porte + linteau');
+  if(obs.length) warnsAll.push(lv2(i)+' : '+obs.join(' ; '));
+  rows+=`<tr><td>${lv2(i)}</td><td>${Math.round(z[i])}</td><td>${hi!==null?Math.round(hi):'—'}</td><td>${LW}</td><td>${DH}</td><td>${Math.round(z[i]-SILLH)} à ${Math.round(z[i])}</td><td>${Math.round(z[i]+DH)} à ${Math.round(z[i]+DH+LINT)}</td><td>${DO>=0?'+':''}${DO} mm par rapport à l'axe</td><td>${sensTxt}</td><td>${obs.length?obs.join('<br>'):'OK'}</td></tr>`;
+ }
+ const course=z[N-1],total=PIT+course+(iv[N-1]||0);
+ const cell='border:1px solid #3a4558;padding:4px;text-align:center';
+ const head=['Niveau','Altitude (mm)','Hauteur jusqu\'au niveau suivant (mm)','Largeur ouverture (mm)','Hauteur ouverture (mm)','Seuil (mm)','Linteau (mm)','Position','Orientation de la porte','Observations'];
+ $('res4').innerHTML=`<div class="sv" style="overflow-x:auto"><table style="font-size:12px;border-collapse:collapse;width:100%"><tr>${head.map(x=>`<th style="${cell}">${x}</th>`).join('')}</tr>${rows.replace(/<td>/g,`<td style="${cell}">`)}</table></div>`+
+ `<h4 style="color:#7fb0ff">Synthèse des dimensions</h4>`+
+ `<div class="row"><span>Profondeur de la cuvette</span><b>${PIT} mm</b></div>`+
+ `<div class="row"><span>Course totale</span><b>${course} mm</b></div>`+
+ `<div class="row"><span>Hauteur sous dalle (dernier seuil → dalle)</span><b>${iv[N-1]||0} mm</b></div>`+
+ `<div class="row"><span>Hauteur totale intérieure de la gaine</span><b>${total} mm</b></div>`+
+ `<div class="row"><span>Type de porte</span><b>${typeTxt}</b></div>`+
+ `<h4 style="color:#7fb0ff">Points à vérifier sur le chantier</h4>`+
+ `<ul style="font-size:13px"><li>Niveaux finis de chaque étage (altitudes relatives au premier niveau).</li><li>Dimensions réelles des ouvertures palières et des linteaux.</li><li>Position des seuils et saillie vers la gaine.</li><li>Hauteur de la cuvette et du local machinerie.</li><li>Valeurs par défaut à valider techniquement avant exécution.</li></ul>`+
+ (warnsAll.length?`<div class="bad">${warnsAll.join('<br>')}</div>`:`<div class="ok">Aucun point bloquant détecté.</div>`);
+}
+document.addEventListener('input',draw4);
+document.addEventListener('change',draw4);
+
+buildInts2();draw2();draw3();draw4();
+
+function p5r(x){return Math.round(x*10)/10}
+function p5park(){return g('P5PW')/2}
+function p5bw(){return g('P5PW')+g('P5MG')+g('P5MD')+($('P5T').value=='C'?0:p5park())}
+function p5sync(){
+ const auto=$('P5MODE').value=='auto';
+ if(auto){if($('DT').value!='S') $('P5T').value=$('DT').value=='C'?'C':($('DS').value=='L'?'TL':'TR');$('P5PW').value=g('LW')||800;$('P5PH').value=(g('DH2')||2100)+g('P5MT')}
+ $('P5PW').disabled=auto;$('P5PH').disabled=auto;
+}
+function p5bal(from){
+ const RW=g('P5RW'),BW=p5bw();
+ if(from=='JG') $('P5JD').value=p5r(RW-BW-g('P5JG'));
+ else if(from=='JD') $('P5JG').value=p5r(RW-BW-g('P5JD'));
+ else $('P5JD').value=p5r(RW-BW-g('P5JG'));
+}
+function p5center(){const j=p5r((g('P5RW')-p5bw())/2);$('P5JG').value=j;$('P5JD').value=j;draw5()}
+function draw5(){
+ p5sync();
+ p5bal('RW');
+ const T=$('P5T').value,RW=g('P5RW'),PW=g('P5PW'),HT=g('P5PH'),PH=HT-g('P5MT'),MG=g('P5MG'),MD=g('P5MD'),BW=p5bw();
+ const JG=g('P5JG'),JD=g('P5JD'),JH=g('P5OH')-g('P5JB')-HT,JB=g('P5JB'),OH=g('P5OH');
+ const MT=g('P5MT'), BH=HT, Hres=OH;
+ const topGap=OH-JB-BH;
+ $('P5JH').value=p5r(topGap); $('P5JH').readOnly=true;
+ const LIN=g('P5LIN'),WL=g('P5WL'),WR=g('P5WR'),DAL=g('P5DAL'),SEU=g('P5SEU');
+ const PLB=g('P5LB'),PLH=g('P5LH'),PL1=g('P5LO1'),PL3=g('P5LO3'),PUB=g('P5UB'),PUH=g('P5UH'),PUO=g('P5UO'),HO=g('P5HO');
+ if(RW<=0||BW<=0||OH<=0||PH<=0){$('svg5').innerHTML='';$('res5').textContent='Dimensions invalides.';return;}
+ const fs=Math.max(RW,Hres+LIN)/34, sw=fs/16, Y=v=>(Hres+LIN)-v;
+ const ink='var(--tx)', frm='var(--ln)', leaf='var(--car)', org='#e0a050', hol='#5a3a10';
+ const RC=(x,v1,v2,w,f,st)=>`<rect x="${x}" y="${Y(v2)}" width="${w}" height="${v2-v1}" fill="${f}" ${st||''}/>`;
+ const TX=(x,v,t,an)=>`<text x="${x}" y="${Y(v)}" font-size="${fs*.75}" text-anchor="${an||'middle'}" fill="${ink}">${t}</text>`;
+ let h=`<defs><pattern id="hp5" width="${fs*.7}" height="${fs*.7}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="${fs*.7}" stroke="#8892a4" stroke-width="${sw*.8}"/></pattern><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${fs*.5}" markerHeight="${fs*.5}" orient="auto"><path d="M0 0L10 5L0 10z" fill="${ink}"/></marker></defs>`;
+ h+=RC(-WL,-DAL,0,RW+WL+WR,'url(#hp5)',`stroke="${ink}" stroke-width="${sw}"`);
+ h+=RC(-WL,0,Hres+LIN,WL,'url(#hp5)',`stroke="${ink}" stroke-width="${sw}"`);
+ h+=RC(RW,0,Hres+LIN,WR,'url(#hp5)',`stroke="${ink}" stroke-width="${sw}"`);
+ h+=RC(0,Hres,Hres+LIN,RW,'url(#hp5)',`stroke="${ink}" stroke-width="${sw}"`);
+ h+=`<rect x="0" y="${Y(Hres+LIN)}" width="${RW}" height="${Hres+LIN}" fill="none" stroke="${ink}" stroke-dasharray="${fs*.3} ${fs*.2}" stroke-width="${sw}"/>`;
+ const px0=JG+MG+(T=='TL'?p5park():0), pv1=JB, pv2=pv1+PH, my=pv1+PH/2;
+ h+=RC(JG,JB,JB+BH,BW,frm,`stroke="${ink}" stroke-width="${sw*1.5}"`);
+ h+=RC(px0,pv1,pv2,PW,'var(--sv)',`stroke="${ink}" stroke-width="${sw}"`);
+ h+=RC(JG,JB-SEU,JB,BW,'#7a8698',`stroke="${ink}" stroke-width="${sw}"`);
+ if(T=='C'){
+  h+=RC(px0,pv1,pv2,PW/2,leaf,`stroke="${ink}" stroke-width="${sw}"`)+RC(px0+PW/2,pv1,pv2,PW/2,leaf,`stroke="${ink}" stroke-width="${sw}"`);
+  h+=`<line x1="${px0+PW*.45}" y1="${Y(my)}" x2="${px0+PW*.2}" y2="${Y(my)}" stroke="${ink}" stroke-width="${sw*2}" marker-end="url(#a5)"/>`;
+  h+=`<line x1="${px0+PW*.55}" y1="${Y(my)}" x2="${px0+PW*.8}" y2="${Y(my)}" stroke="${ink}" stroke-width="${sw*2}" marker-end="url(#a5)"/>`;
+  h+=TX(px0+PW/2,pv2+fs*.7,'Centrale 2 vantaux');
+ }else{
+  const L=T=='TL';
+  const parkX=L?px0-p5park():px0+PW, parkW=p5park(), zc=parkX+parkW/2;
+  h+=`<rect x="${parkX}" y="${Y(pv2)}" width="${parkW}" height="${PH}" fill="none" stroke="${ink}" stroke-dasharray="${fs*.25} ${fs*.2}" stroke-width="${sw}"/>`;
+  h+=RC(px0,pv1,pv2,PW/2,leaf,`stroke="${ink}" stroke-width="${sw}"`);
+  h+=RC(px0+PW/2,pv1,pv2,PW/2,leaf,`stroke="${ink}" stroke-width="${sw}"`);
+  const x1=px0+PW/2, x2=zc;
+  h+=`<line x1="${x1}" y1="${Y(my)}" x2="${x2}" y2="${Y(my)}" stroke="${ink}" stroke-width="${sw*2}" marker-end="url(#a5)"/>`;
+  h+=TX(zc,pv2+fs*.7,'Stationnement '+(L?'gauche':'droit'));
+ }
+ const LX=[JG+PL1, JG+BW/2-PLB/2, JG+BW-PL3-PLB];
+ const UX=[JG+PUO, JG+BW-PUO-PUB];
+ LX.forEach(x=>{h+=RC(x,0,PLH,PLB,org,`stroke="${hol}" stroke-width="${sw}"`)+`<circle cx="${x+PLB/2}" cy="${Y(PLH/2)}" r="${HO/2}" fill="${hol}"/>`});
+ UX.forEach(x=>{h+=RC(x,JB+BH+(topGap-PUH)/2,JB+BH+(topGap-PUH)/2+PUH,PUB,org,`stroke="${hol}" stroke-width="${sw}"`)+`<circle cx="${x+PUB/2}" cy="${Y(JB+BH+topGap/2)}" r="${HO/2}" fill="${hol}"/>`});
+ h+=dH(0,RW,Y(Hres+LIN)-fs*2,`${RW}`,fs*.8);
+ h+=dH(0,JG,Y(-DAL)+fs*1.6,`${p5r(JG)}`,fs*.7)+dH(JG,JG+BW,Y(-DAL)+fs*1.6,`${BW}`,fs*.7)+dH(JG+BW,RW,Y(-DAL)+fs*1.6,`${p5r(JD)}`,fs*.7);
+ h+=dV(Y(JB),Y(0),RW+WR+fs*1.2,`${JB}`,fs*.7)+dV(Y(JB+BH),Y(JB),RW+WR+fs*1.2,`${BH}`,fs*.7)+dV(Y(Hres),Y(JB+BH),RW+WR+fs*1.2,`${topGap}`,fs*.7);
+ h+=dV(Y(Hres+LIN),Y(Hres),RW+WR+fs*3.4,`${LIN}`,fs*.7);
+ h+=dV(Y(Hres),Y(0),RW+WR+fs*5.6,`${Math.round(Hres)}`,fs*.7);
+ h+=dV(Y(JB+BH),Y(pv2),JG-fs*1.2,`${MT}`,fs*.7);
+ h+=dV(Y(pv2),Y(pv1),JG-fs*1.2,`${PH}`,fs*.7);
+ h+=dH(px0,px0+PW,Y(pv1)+fs*1.4,`${PW}`,fs*.7);
+ h+=dH(JG,px0,Y(JB+BH)-fs*1.2,`${px0-JG}`,fs*.6)+dH(px0+PW,JG+BW,Y(JB+BH)-fs*1.2,`${JG+BW-px0-PW}`,fs*.6);
+ h+=TX(RW/2,Hres+LIN/2,'Linteau')+TX(RW/2,-DAL/2,'Dalle inf.')+TX(RW+WR/2,Hres/2,'Mur D')+TX(-WL/2,Hres/2,'Mur G');
+ const vx=-WL-fs*4,vy=-fs*4,vw=RW+WL+WR+fs*12,vh=Hres+LIN+DAL+fs*8;
+ const sv=$('svg5');sv.style.width='100%';sv.style.height='auto';
+ sv.setAttribute('viewBox',`${vx} ${vy} ${vw} ${vh}`);sv.innerHTML=h;
+ const w=[];
+ [['JG',JG],['JD',JD],['JH',JH],['JB',JB],['MG',MG],['MD',MD],['PW',PW],['PH',PH],['BH',BH],['RW',RW],['BW',BW],['LIN',LIN],['WL',WL],['WR',WR],['DAL',DAL],['SEU',SEU]].forEach(([k,v])=>{if(v<0)w.push(k+' négatif')});
+ if(BW>RW)w.push('La porte dépasse la baie');
+ if(Math.abs(JG+BW+JD-RW)>0.5)w.push('JG + BW + JD différent de la largeur de baie');
+ if(topGap<0)w.push('Hauteur de baie insuffisante pour la porte');
+ if(PLH>JB)w.push('Pattes inférieures plus hautes que JB');
+ if(PUH>topGap)w.push('Pattes supérieures plus hautes que JH');
+ if(PL1+PLB>BW-PL3-PLB)w.push('Pattes inférieures qui se chevauchent');
+ $('res5').innerHTML=`<div class="row"><span>Hauteur de baie H = JB + BH + JH</span><b>${Math.round(Hres)} mm</b></div>
+ <div class="row"><span>Largeur de baie</span><b>${RW} mm</b></div>
+ <div class="row"><span>JG / JD</span><b>${p5r(JG)} / ${p5r(JD)} mm</b></div>
+ <div class="row"><span>Porte (passage libre)</span><b>${PW} × ${PH} mm</b></div><div class="row"><span>Hauteur totale de porte</span><b>${HT} mm</b></div><div class="row"><span>Largeur totale cadre (hors stationnement)</span><b>${PW+MG+MD} mm</b></div><div class="row"><span>Traverse supérieure</span><b>${MT} mm</b></div>`+
+ (w.length?`<div class="bad">⚠ ${w.join(' · ')}</div>`:`<div class="ok">Contrôles OK.</div>`)+
+ `<small>Toutes les valeurs sont paramétrables et à valider sur chantier.</small>`;
+}
+['P5RW','P5OH','P5PW','P5PH','P5MG','P5MD','P5MT','P5JH','P5JB','P5LIN','P5WL','P5WR','P5DAL','P5SEU','P5LB','P5LH','P5LO1','P5LO3','P5UB','P5UH','P5UO','P5HO'].forEach(id=>$(id).addEventListener('input',draw5));
+$('P5JG').addEventListener('input',()=>{p5bal('JG');draw5()});
+$('P5JD').addEventListener('input',()=>{p5bal('JD');draw5()});
+['P5T','P5MODE'].forEach(id=>$(id).addEventListener('change',draw5));
+$('P5C').addEventListener('click',p5center);
+['LW','DH2','DT','DS'].forEach(id=>['input','change'].forEach(ev=>$(id).addEventListener(ev,()=>{if($('P5MODE').value=='auto')draw5()})));
+p5bal('RW');draw5();
+
+
+function printAll(){
+ const pack=$('printPack');pack.innerHTML='';
+ const oldMode=MODE;
+ const company=$('compName').value||'OMIS ELEC';
+ function section(title,svgId,resId,ids){
+  const page=document.createElement('section');page.className='printSheet';
+  const head=document.createElement('div');head.className='printHead';head.textContent=company+' — '+title;page.appendChild(head);
+  const cols=document.createElement('div');cols.className=svgId?'printCols':'printTable';page.appendChild(cols);
+  if(svgId){const left=document.createElement('div');left.className='printDrawing';const clone=$(svgId).cloneNode(true);clone.removeAttribute('id');
+   const map={};clone.querySelectorAll('[id]').forEach(e=>{map[e.id]='pr'+pack.children.length+'_'+e.id;e.id=map[e.id]});
+   clone.querySelectorAll('*').forEach(e=>{for(const a of Array.from(e.attributes)){let v=a.value;for(const k in map)v=v.split('url(#'+k+')').join('url(#'+map[k]+')');if(v==='#e8ecf2')v='#172235';if(v==='#7fb0ff')v='#1f4e9c';if(v!==a.value)e.setAttribute(a.name,v)}});
+   left.appendChild(clone);cols.appendChild(left);}
+  const info=document.createElement('div');info.className='printInfo';cols.appendChild(info);
+  if(ids.length){const h=document.createElement('h3');h.textContent='Dimensions et paramètres (mm)';info.appendChild(h);ids.forEach(id=>{const e=$(id);if(!e)return;const row=document.createElement('div');row.className='row';const label=document.createElement('span');label.textContent=e.previousElementSibling?.textContent||id;const val=document.createElement('b');val.textContent=e.tagName==='SELECT'?e.options[e.selectedIndex]?.text:e.value;row.append(label,val);info.appendChild(row)})}
+  const result=$(resId).cloneNode(true);result.removeAttribute('id');info.appendChild(result);pack.appendChild(page);
+ }
+ MODE=1;draw();section('1 — Plan de gaine, vue de dessus','svg','chk',['SW','SD','CW','CD','DW','LW','DT','DBG','CS','P']);
+ MODE=2;draw();section('1 bis — Plan des trous','svg','chk',['gD','gSide','gX','gSp','P']);
+ MODE=oldMode;draw();draw2();draw3();draw4();draw5();
+ section('2 — Coupe verticale de la gaine','svg2','res2',['nL2','PIT2','DH2','SEU','MACH','CHH','CHS','CHD']);
+ section('3 — Plan de dalle et réservations','svg3','res3',['R3W','R1F','R12','R3D','R3O','R34']);
+ section('4 — Réservation et fixation de la porte palière','svg5','res5',['P5T','P5RW','P5OH','P5PW','P5PH','P5MG','P5MD','P5MT','P5JB','P5JH','P5SEU','P5LB','P5LH','P5UB','P5UH','P5HO']);
+ section('5 — Tableau des niveaux et portes palières',null,'res4',[]);
+ window.print();
+}
+$('pr').onclick=printAll;
+
 </script>
 </body>
 </html>
