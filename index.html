@@ -63,6 +63,19 @@ body.previewing .printCols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 body.previewing .printDrawing{--tx:#111;--sv:#fff;--mut:#333;--ac:#1f4e9c;--ln:#999}
 body.previewing .printDrawing svg{background:#fff;width:100%!important;height:auto!important}
 @media print{body.previewing #printPreviewBar{display:none!important}body.previewing .printSheet{padding:0;border:0}body.previewing .printDrawing svg{height:100%!important}}
+
+/* Technical monochrome output only */
+#printPack{--tx:#000;--mut:#000;--ac:#000;--ln:#000;--wall:#000;--car:#fff;--dr:#fff;--sv:#fff;--bg:#fff;--card:#fff;color:#000!important;background:#fff!important}
+#printPack .printHead{font-size:14pt!important;color:#000!important;border-bottom:1px solid #000;font-weight:700}
+#printPack .printInfo,#printPack .printTable,#printPack .row,#printPack table,#printPack td,#printPack th,#printPack small,#printPack ul{font-size:7.5pt!important;line-height:1.2;color:#000!important}
+#printPack h3,#printPack h4{font-size:9pt!important;color:#000!important}
+#printPack .printInfo *,#printPack .printTable *{color:#000!important;background-color:transparent!important;border-color:#000!important}
+#printPack .printDrawing{--tx:#000;--mut:#000;--ac:#000;--ln:#fff;--wall:#000;--car:#fff;--dr:#fff;--sv:#fff}
+#printPack svg{background:#fff!important}
+#printPack svg text{fill:#000!important}
+#printPack svg [stroke]:not([stroke="none"]){stroke:#000!important}
+#printPack svg .d line,#printPack svg .d path{stroke:#000!important}
+@media print{body{max-width:none!important;margin:0!important;padding:0!important;background:#fff!important}}
 </style>
 </head>
 <body>
@@ -671,6 +684,8 @@ function printAll(){
   if(svgId){const left=document.createElement('div');left.className='printDrawing';const clone=$(svgId).cloneNode(true);clone.removeAttribute('id');
    const map={};clone.querySelectorAll('[id]').forEach(e=>{map[e.id]='pr'+pack.children.length+'_'+e.id;e.id=map[e.id]});
    clone.querySelectorAll('*').forEach(e=>{for(const a of Array.from(e.attributes)){let v=a.value;for(const k in map)v=v.split('url(#'+k+')').join('url(#'+map[k]+')');if(v==='#e8ecf2')v='#172235';if(v==='#7fb0ff')v='#1f4e9c';if(v!==a.value)e.setAttribute(a.name,v)}});
+   clone.querySelectorAll('[fill]').forEach(e=>{const f=e.getAttribute('fill');if(f==='none'||f.startsWith('url('))return;const tag=e.localName;const dark=tag==='text'||tag==='circle'||e.closest('marker');e.setAttribute('fill',dark?'#000':'#fff');if(!dark&&!e.hasAttribute('stroke')){e.setAttribute('stroke','#000');e.setAttribute('stroke-width','1')}});
+   clone.querySelectorAll('text[font-size]').forEach(e=>{const n=Number(e.getAttribute('font-size'));if(Number.isFinite(n)&&n>0)e.setAttribute('font-size',String(n*.78))});
    left.appendChild(clone);cols.appendChild(left);}
   const info=document.createElement('div');info.className='printInfo';cols.appendChild(info);
   if(ids.length){const h=document.createElement('h3');h.textContent='Dimensions et paramètres (mm)';info.appendChild(h);ids.forEach(id=>{const e=$(id);if(!e)return;const row=document.createElement('div');row.className='row';const label=document.createElement('span');label.textContent=e.previousElementSibling?.textContent||id;const val=document.createElement('b');val.textContent=e.tagName==='SELECT'?e.options[e.selectedIndex]?.text:e.value;row.append(label,val);info.appendChild(row)})}
