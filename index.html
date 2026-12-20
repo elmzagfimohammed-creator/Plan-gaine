@@ -76,6 +76,39 @@ body.previewing .printDrawing svg{background:#fff;width:100%!important;height:au
 #printPack svg [stroke]:not([stroke="none"]){stroke:#000!important}
 #printPack svg .d line,#printPack svg .d path{stroke:#000!important}
 @media print{body{max-width:none!important;margin:0!important;padding:0!important;background:#fff!important}}
+
+/* Shared preview and paper layout; isolate from dark interface */
+body.previewing{max-width:none;padding:0;background:white;color:black;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body.previewing #printPack,#printPack *{color:#000!important;border-color:#000!important;box-shadow:none!important;text-shadow:none!important}
+#printPack .printSheet{background:#fff!important;font-family:Arial,sans-serif;box-sizing:border-box}
+body.previewing #printPack .printSheet{width:277mm;min-height:190mm;padding:4mm; margin:0 auto;}
+body.previewing #printPack{overflow-x:auto}
+#printPack .printHead{color:black!important;font-size:13pt!important;margin:0 0 3mm;padding:1mm 0 2mm}
+#printPack .printCols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4mm;align-items:start}
+#printPack .printDrawing{height:165mm;display:flex;align-items:center;justify-content:center;min-width:0;--tx:#000!important;--mut:#000!important;--ac:#000!important;--ln:#000!important;--car:#fff!important;--dr:#fff!important;--wall:#000!important;--sv:#fff!important}
+#printPack .printDrawing svg{width:100%!important;height:100%!important;max-height:165mm!important;filter:grayscale(1);background:#fff!important}
+#printPack .printInfo,#printPack .printTable{min-width:0;font-size:7pt!important;line-height:1.15!important}
+#printPack .printInfo *,#printPack .printTable *{font-size:inherit!important;line-height:inherit!important;background:transparent!important;color:black!important}
+#printPack .printInfo h3,#printPack .printInfo h4,#printPack .printTable h4{font-size:8pt!important;margin:1mm 0!important;color:black!important}
+#printPack .row{padding:1px 0!important;gap:4px!important}
+#printPack .card,#printPack .sv{background:white!important;padding:2px!important;border-radius:0!important;overflow:visible!important;max-height:none!important;margin:0!important}
+@media print{body.previewing #printPack .printSheet{width:auto;min-height:0;height:190mm;padding:0;margin:0}body.previewing #printPack{overflow:visible}}
+
+/* V7: paper geometry, drawing on the right */
+@page landscapePlan {size:A4 landscape;margin:8mm}
+@page portraitPlan {size:A4 portrait;margin:8mm}
+#printPack .printSheet{page:landscapePlan;direction:ltr;display:flex;flex-direction:column;box-sizing:border-box}
+#printPack .printSheet.portraitPlan{page:portraitPlan}
+body.previewing #printPack .printSheet{width:281mm;height:194mm;min-height:194mm;padding:0;margin:0 auto 4mm;overflow:hidden}
+body.previewing #printPack .portraitPlan{width:194mm;height:281mm;min-height:281mm}
+#printPack .printHead{flex:none;text-align:center;font-size:14pt!important;padding:2mm 0;margin:0 0 3mm;line-height:1.2}
+#printPack .printCols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'drawing info';gap:3mm;align-items:stretch}
+#printPack .printDrawing{grid-area:drawing;height:100%!important;min-height:0;min-width:0;overflow:hidden}
+#printPack .printDrawing svg{width:100%!important;height:100%!important;max-height:none!important;max-width:none!important}
+#printPack .printInfo{grid-area:info;align-self:start;min-width:0;padding:1mm 2mm;font-size:7pt!important}
+#printPack .portraitPlan .printCols{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+@media print{body.previewing #printPack .printSheet,#printPack .printSheet{width:281mm;height:193mm;min-height:0;margin:0;padding:0;border:0}body.previewing #printPack .portraitPlan,#printPack .portraitPlan{width:194mm;height:280mm;min-height:0} }
+@media screen{body.previewing #printPack .printSheet{zoom:var(--preview-scale,1);margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -678,18 +711,20 @@ function printAll(){
  const oldMode=MODE;
  const company=$('compName').value||'OMIS ELEC';
  function section(title,svgId,resId,ids){
-  const page=document.createElement('section');page.className='printSheet';
+  const page=document.createElement('section');page.className='printSheet'+(svgId==='svg2'?' portraitPlan':'');
   const head=document.createElement('div');head.className='printHead';head.textContent=company+' — '+title;page.appendChild(head);
   const cols=document.createElement('div');cols.className=svgId?'printCols':'printTable';page.appendChild(cols);
   if(svgId){const left=document.createElement('div');left.className='printDrawing';const clone=$(svgId).cloneNode(true);clone.removeAttribute('id');
    const map={};clone.querySelectorAll('[id]').forEach(e=>{map[e.id]='pr'+pack.children.length+'_'+e.id;e.id=map[e.id]});
    clone.querySelectorAll('*').forEach(e=>{for(const a of Array.from(e.attributes)){let v=a.value;for(const k in map)v=v.split('url(#'+k+')').join('url(#'+map[k]+')');if(v==='#e8ecf2')v='#172235';if(v==='#7fb0ff')v='#1f4e9c';if(v!==a.value)e.setAttribute(a.name,v)}});
-   clone.querySelectorAll('[fill]').forEach(e=>{const f=e.getAttribute('fill');if(f==='none'||f.startsWith('url('))return;const tag=e.localName;const dark=tag==='text'||tag==='circle'||e.closest('marker');e.setAttribute('fill',dark?'#000':'#fff');if(!dark&&!e.hasAttribute('stroke')){e.setAttribute('stroke','#000');e.setAttribute('stroke-width','1')}});
+   clone.querySelectorAll('[fill]').forEach(e=>{const f=e.getAttribute('fill');if(f==='none'||f.startsWith('url('))return;const dark=e.localName==='text'||e.localName==='circle'||e.closest('marker')||f==='var(--tx)';e.style.setProperty('fill',dark?'#000':'#fff','important');if(!dark&&!e.hasAttribute('stroke')){e.setAttribute('stroke','#000');e.setAttribute('stroke-width','1')}});
+   clone.querySelectorAll('[stroke]').forEach(e=>{if(e.getAttribute('stroke')!=='none')e.style.setProperty('stroke','#000','important')});
+   clone.querySelectorAll('text').forEach(e=>e.style.setProperty('fill','#000','important'));
    clone.querySelectorAll('text[font-size]').forEach(e=>{const n=Number(e.getAttribute('font-size'));if(Number.isFinite(n)&&n>0)e.setAttribute('font-size',String(n*.78))});
-   left.appendChild(clone);cols.appendChild(left);}
+   clone.setAttribute('preserveAspectRatio','xMidYMid meet');left.appendChild(clone);cols.appendChild(left);}
   const info=document.createElement('div');info.className='printInfo';cols.appendChild(info);
   if(ids.length){const h=document.createElement('h3');h.textContent='Dimensions et paramètres (mm)';info.appendChild(h);ids.forEach(id=>{const e=$(id);if(!e)return;const row=document.createElement('div');row.className='row';const label=document.createElement('span');label.textContent=e.previousElementSibling?.textContent||id;const val=document.createElement('b');val.textContent=e.tagName==='SELECT'?e.options[e.selectedIndex]?.text:e.value;row.append(label,val);info.appendChild(row)})}
-  const result=$(resId).cloneNode(true);result.removeAttribute('id');info.appendChild(result);pack.appendChild(page);
+  const result=$(resId).cloneNode(true);result.removeAttribute('id');[result,...result.querySelectorAll('*')].forEach(e=>{e.style.setProperty('color','#000','important');e.style.setProperty('background','transparent','important')});info.appendChild(result);pack.appendChild(page);
  }
  MODE=1;draw();section('1 — Plan de gaine, vue de dessus','svg','chk',['SW','SD','CW','CD','DW','LW','DT','DBG','CS','P']);
  MODE=2;draw();section('1 bis — Plan des trous','svg','chk',['gD','gSide','gX','gSp','P']);
@@ -698,9 +733,11 @@ function printAll(){
  section('3 — Plan de dalle et réservations','svg3','res3',['R3W','R1F','R12','R3D','R3O','R34']);
  section('4 — Réservation et fixation de la porte palière','svg5','res5',['P5T','P5RW','P5OH','P5PW','P5PH','P5MG','P5MD','P5MT','P5JB','P5JH','P5SEU','P5LB','P5LH','P5UB','P5UH','P5HO']);
  section('5 — Tableau des niveaux et portes palières',null,'res4',[]);
- document.body.classList.add('previewing');window.scrollTo(0,0);
+ document.body.classList.add('previewing');fitPrintPreview();window.scrollTo(0,0);
 }
 $('pr').onclick=()=>{try{printAll()}catch(e){alert('Erreur impression : '+e.message)}};
+function fitPrintPreview(){const pack=$('printPack');if(!document.body.classList.contains('previewing'))return;pack.querySelectorAll('.printSheet').forEach(p=>{const scale=Math.min(1,pack.clientWidth/p.offsetWidth);p.style.setProperty('--preview-scale',scale);});}
+window.addEventListener('resize',fitPrintPreview);
 $('printNow').onclick=()=>window.print();
 $('printBack').onclick=()=>{document.body.classList.remove('previewing');window.scrollTo(0,0)};
 
